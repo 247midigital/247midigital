@@ -1,134 +1,639 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>247 MI-DIGITAL SERVICES LIMITED | RC 9249848</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
-        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>247 Mi-Digital Services Limited | 247midata.ng</title>
+  <style>
+    :root {
+      --cream: #f4f8ff;
+      --peach: #e8f1ff;
+      --surface: #ffffff;
+      --ink: #0a1628;
+      --muted: #475569;
+      --orange: #1d4ed8;
+      --gold: #f5b700;
+      --teal: #0b1f44;
+      --border: rgba(10, 22, 40, 0.1);
+      --shadow: 0 12px 30px rgba(29, 78, 216, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      padding: 12px 16px;
+      background: rgba(244, 248, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .header-pill {
+      max-width: 720px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-img {
+      width: 42px; height: 42px; border-radius: 11px;
+      object-fit: cover; border: 1px solid var(--border); background: #0d1620;
+    }
+    .logo-title { font-weight: 800; font-size: 0.95rem; line-height: 1.1; }
+    .logo-sub { font-size: 0.72rem; color: var(--muted); }
+    .menu-btn {
+      width: 42px; height: 42px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--cream);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .menu-btn span {
+      display: block; width: 18px; height: 2px; background: var(--ink);
+      margin: 2px 0; border-radius: 2px;
+    }
+
+    /* Drawer */
+    .drawer {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(10, 22, 40, 0.55);
+      display: none; justify-content: flex-end;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: min(320px, 85vw); height: 100%;
+      background: var(--surface); padding: 24px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer a { padding: 12px 14px; border-radius: 12px; background: var(--cream); font-weight: 700; }
+    .close-drawer {
+      align-self: flex-end; border: none; background: var(--cream);
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Hero */
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .hero { padding: 36px 0 44px; }
+    .hero h1 {
+      font-size: clamp(2.4rem, 9.5vw, 4rem);
+      font-weight: 900; line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    .hero p { font-size: 1.12rem; color: var(--muted); margin-bottom: 26px; max-width: 560px; }
+    .pill-cta {
+      display: inline-flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 8px 8px 8px 24px;
+      border-radius: 999px; font-weight: 800; font-size: 1rem; margin-bottom: 12px;
+    }
+    .pill-cta.gold { background: var(--gold); color: var(--ink); }
+    .pill-cta.light { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .pill-circle {
+      width: 44px; height: 44px; border-radius: 999px;
+      background: var(--ink); color: var(--surface);
+      display: grid; place-items: center; font-size: 1.1rem;
+    }
+
+    /* Showcase */
+    .showcase {
+      background: var(--teal); color: var(--surface);
+      padding: 36px 20px 44px; border-radius: 28px 28px 0 0;
+    }
+    .showcase-box {
+      max-width: 680px; margin: 0 auto; background: var(--surface); color: var(--ink);
+      border-radius: 24px; padding: 24px 22px; border-left: 8px solid var(--gold);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .showcase-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .showcase-logo {
+      width: 72px; height: 72px; border-radius: 16px;
+      object-fit: cover; border: 1px solid var(--border); background: #0d1620;
+    }
+    .showcase-box h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 4px; }
+    .showcase-box p { color: var(--muted); }
+    .cap-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cap-pill {
+      background: var(--peach); color: var(--teal);
+      font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+    }
+
+    /* Onboarding */
+    .steps-band { background: var(--orange); color: var(--surface); padding: 56px 20px; }
+    .steps-kicker { font-style: italic; font-weight: 600; opacity: 0.95; margin-bottom: 10px; }
+    .steps-band h2 { font-size: clamp(2rem, 7.5vw, 3rem); font-weight: 900; line-height: 1.08; margin-bottom: 32px; }
+    .step-item { border-left: 4px solid rgba(255, 255, 255, 0.35); padding: 4px 0 26px 20px; }
+    .step-item.active { border-left-color: var(--gold); }
+    .step-num { font-size: 0.95rem; font-weight: 700; opacity: 0.92; }
+    .step-title { font-size: 1.75rem; font-weight: 900; line-height: 1.12; margin: 4px 0 8px; }
+    .step-desc { font-size: 1rem; opacity: 0.96; max-width: 520px; }
+
+    /* Services */
+    .services-section { padding: 60px 20px 56px; }
+    .services-heading {
+      text-align: center; font-size: clamp(2.2rem, 8vw, 3.2rem);
+      font-weight: 900; font-style: italic; margin-bottom: 28px;
+    }
+    .service-stack { max-width: 540px; margin: 0 auto; display: grid; gap: 22px; }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 28px; padding: 34px 24px; text-align: center; box-shadow: var(--shadow);
+    }
+    .service-card h3 { font-size: 1.85rem; font-weight: 900; margin-bottom: 18px; }
+    .service-art { width: 140px; height: 140px; margin: 0 auto 20px; display: grid; place-items: center; }
+    .service-card p { color: var(--muted); font-size: 1rem; max-width: 410px; margin: 0 auto 20px; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .tag {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--cream);
+    }
+
+    /* Benefits */
+    .benefits-band { background: var(--peach); padding: 56px 20px; }
+    .benefits-kicker { font-style: italic; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .benefits-band h2 { font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 900; line-height: 1.05; margin-bottom: 34px; }
+    .benefit-list { display: grid; gap: 28px; }
+    .benefit-diamond {
+      width: 66px; height: 66px; border-radius: 16px; transform: rotate(45deg);
+      background: #dbeafe; display: grid; place-items: center; margin: 0 0 18px 14px;
+    }
+    .benefit-diamond span { transform: rotate(-45deg); font-size: 1.5rem; }
+    .benefit-row { border-left: 3px solid var(--ink); padding-left: 18px; }
+    .benefit-row h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+    .benefit-row p { color: var(--muted); font-size: 1rem; max-width: 520px; }
+
+    /* FAQ */
+    .faq-section { padding: 60px 20px 72px; }
+    .faq-pill {
+      display: inline-block; background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; margin-bottom: 14px;
+    }
+    .faq-section h2 { font-size: clamp(2.3rem, 8.5vw, 3.4rem); font-weight: 900; line-height: 1.04; margin-bottom: 24px; }
+    .faq-illustration {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; margin-bottom: 20px; text-align: center;
+    }
+    .faq-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .faq-item + .faq-item { border-top: 1px solid var(--border); }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      text-align: left; font-size: 1.12rem; font-weight: 800; color: var(--ink); cursor: pointer;
+    }
+    .faq-toggle {
+      width: 38px; height: 38px; border-radius: 999px; flex-shrink: 0;
+      background: var(--cream); display: grid; place-items: center; font-size: 1.3rem; font-weight: 700;
+    }
+    .faq-a { display: none; padding: 0 20px 20px; color: var(--muted); font-size: 0.98rem; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    footer { background: #070b14; color: var(--surface); padding: 48px 20px 104px; }
+    .footer-grid { max-width: 720px; margin: 0 auto; display: grid; gap: 30px; }
+    .footer-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .footer-logo { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: #0d1620; }
+    .footer-brand { font-size: 1.3rem; font-weight: 900; color: var(--gold); }
+    .footer-copy { color: #cbd5e1; font-size: 0.98rem; max-width: 520px; }
+    .socials { display: flex; gap: 12px; margin-top: 18px; }
+    .social-btn {
+      padding: 0 18px; height: 44px; border-radius: 999px; background: #162238;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.92rem; color: var(--gold);
+    }
+    footer h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; }
+    .footer-links { display: grid; gap: 10px; color: #cbd5e1; font-size: 1rem; }
+    .footer-bottom {
+      max-width: 720px; margin: 32px auto 0; padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8; font-size: 0.88rem;
+    }
+
+    /* Scroll to top */
+    .to-top {
+      position: fixed; right: 18px; bottom: 20px; z-index: 50;
+      width: 52px; height: 52px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-size: 1.2rem; font-weight: 900;
+      box-shadow: var(--shadow); cursor: pointer;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
-
-    <nav class="glass sticky top-0 z-50 border-b border-slate-200 px-6 py-3">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <img src="1769942017100.png" alt="247 MI-DIGITAL Logo" class="h-12">
-            <div class="flex gap-3">
-                <a href="https://247midata.ng/login" class="px-5 py-2 text-sm font-bold text-slate-600 hover:text-teal-600 transition">Login</a>
-                <a href="https://247midata.ng/register" class="px-5 py-2 text-sm font-bold bg-teal-600 text-white rounded-full shadow-lg hover:bg-teal-700 transition">Get Started</a>
-            </div>
+<body>
+  <div class="topbar">
+    <header class="header-pill">
+      <a class="logo-wrap" href="#top">
+        <img
+          class="logo-img"
+          src="./assets/logo.png"
+          alt="247 Mi-Digital Services Limited logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <div class="logo-title">247 Mi-Digital</div>
+          <div class="logo-sub">RC 9249848 • AI &amp; Digital Services</div>
         </div>
-    </nav>
-
-    <header class="hero-gradient text-white py-24 px-6 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto text-center relative z-10">
-            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight">Digital Solutions <br><span class="text-teal-400">Perfected by AI.</span></h1>
-            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-light">
-                247 MI-DIGITAL SERVICES LIMITED (RC: 9249848) — Your trusted partner for Automated FinTech and Intelligent Digital Systems.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="https://247midata.ng/login" class="bg-teal-500 hover:bg-teal-400 text-white px-10 py-5 rounded-2xl font-black text-xl shadow-2xl transition-all transform hover:-translate-y-1">
-                    ACCESS 247MIDATA.NG
-                </a>
-            </div>
-        </div>
+      </a>
+      <button class="menu-btn" id="openMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
     </header>
+  </div>
 
-    <section class="py-16 bg-white border-b border-slate-100 px-6">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-            <div class="bg-slate-50 p-8 rounded-3xl border-l-8 border-teal-500 shadow-sm">
-                <h3 class="text-2xl font-black mb-4 uppercase tracking-tighter">Our Vision</h3>
-                <p class="text-slate-600 leading-relaxed">To be the primary engine for digital service delivery in Nigeria, utilizing AI to make essential services accessible 24/7.</p>
-            </div>
-            <div class="bg-slate-50 p-8 rounded-3xl border-l-8 border-blue-500 shadow-sm">
-                <h3 class="text-2xl font-black mb-4 uppercase tracking-tighter">Our Mission</h3>
-                <p class="text-slate-600 leading-relaxed">Simplifying daily transactions through 247midata.ng and advancing community wellness through the 247 Mi-Digital Health Tracker.</p>
-            </div>
-        </div>
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <nav class="drawer-panel">
+      <button class="close-drawer" id="closeMenu">Close</button>
+      <a href="#top">Home</a>
+      <a href="#steps">How to get Started</a>
+      <a href="#services">Services</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://247midata.ng" target="_blank" rel="noopener noreferrer">Launch 247midata.ng</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="hero wrap">
+      <h1>Digital Services Built for Everyday Convenience</h1>
+      <p>
+        247 Mi-Digital Services Limited combines <strong>Artificial Intelligence expertise</strong>, <strong>graphic design</strong>, and fast VTU access on <strong>247midata.ng</strong> — simple enough for anyone to use.
+      </p>
+      <div>
+        <a class="pill-cta gold" href="https://247midata.ng" target="_blank" rel="noopener noreferrer">
+          <span>Get Started</span>
+          <span class="pill-circle">&#8599;</span>
+        </a>
+      </div>
+      <div>
+        <a class="pill-cta light" href="https://247midata.ng" target="_blank" rel="noopener noreferrer">
+          <span>Access 247midata.ng</span>
+          <span class="pill-circle">&#9993;</span>
+        </a>
+      </div>
     </section>
 
-    <section class="py-24 px-6">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
-            <div class="relative w-full md:w-1/3 flex justify-center">
-                <div class="absolute inset-0 bg-teal-500 rounded-3xl rotate-6 hidden md:block"></div>
-                <img src="1765638894964.jpg" alt="MUSA IBRAHIM MUHAMMAD" class="relative w-full max-w-sm h-auto object-cover rounded-3xl shadow-2xl border-4 border-white">
-            </div>
-            <div class="flex-1">
-                <h4 class="text-teal-600 font-black tracking-widest uppercase text-sm mb-2">The Founder's Desk</h4>
-                <h2 class="text-4xl font-black text-slate-900 mb-2">MUSA IBRAHIM MUHAMMAD <span class="text-slate-400 font-light text-2xl">(MAJIRE)</span></h2>
-                <p class="text-lg text-slate-600 mb-8 leading-relaxed">
-                    With deep-rooted **AI Expertise**, I have spearheaded transformative projects like the **Katsina FA** platform and the **247 Mi-Digital Health Tracker**. My goal is to build digital infrastructures that are not only efficient but life-changing for our community.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <span class="bg-slate-900 text-white px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-widest">RC: 9249848</span>
-                    <span class="bg-teal-100 text-teal-700 px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-tighter">AI Development Expert</span>
-                    <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-bold text-xs uppercase tracking-tighter">VTU FINTECH SPECIALIST</span>
-                </div>
-            </div>
+    <section class="showcase">
+      <div class="showcase-box">
+        <div class="showcase-top">
+          <img
+            class="showcase-logo"
+            src="./assets/logo.png"
+            alt="247 Mi-Digital Services Limited logo"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <h2>247 Mi-Digital Services Limited</h2>
+            <p>RC 9249848 • No 40 Maiduguri Road, Kiyawa, Jigawa State</p>
+          </div>
         </div>
+        <p>
+          AI-powered digital solutions, clean graphic design for flyers, logos, and business cards, plus reliable everyday VTU and mapping tools.
+        </p>
+        <div class="cap-pills">
+          <span class="cap-pill">AI Solutions &amp; Automation</span>
+          <span class="cap-pill">Graphic Design &amp; Branding</span>
+          <span class="cap-pill">24/7 VTU FinTech</span>
+        </div>
+      </div>
     </section>
 
-    <section class="py-20 bg-slate-900 text-white px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-black mb-4 uppercase tracking-widest">247midata.ng Services</h2>
-                <p class="text-slate-400">Available instantly 24/7</p>
-            </div>
-            <div class="grid grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-teal-400 transition">
-                    <div class="text-3xl mb-4">💰</div>
-                    <h4 class="font-bold text-xl mb-2 text-teal-400">Airtime to Cash</h4>
-                    <p class="text-sm text-slate-400">Convert your excess airtime back to real cash in your bank account instantly.</p>
-                </div>
-                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-teal-400 transition">
-                    <div class="text-3xl mb-4">🎓</div>
-                    <h4 class="font-bold text-xl mb-2 text-teal-400">Exam Pins</h4>
-                    <p class="text-sm text-slate-400">Purchase WAEC, NECO, and NABTEB result checker tokens with instant delivery.</p>
-                </div>
-                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-teal-400 transition">
-                    <div class="text-3xl mb-4">📡</div>
-                    <h4 class="font-bold text-xl mb-2 text-teal-400">Cheap Data</h4>
-                    <p class="text-sm text-slate-400">Get SME and Gifting data bundles at the most competitive rates in Nigeria.</p>
-                </div>
-                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-teal-400 transition">
-                    <div class="text-3xl mb-4">📱</div>
-                    <h4 class="font-bold text-xl mb-2 text-teal-400">Airtime Topup</h4>
-                    <p class="text-sm text-slate-400">Recharge MTN, Airtel, Glo, and 9mobile with instant 2% discount.</p>
-                </div>
-                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-teal-400 transition">
-                    <div class="text-3xl mb-4">💡</div>
-                    <h4 class="font-bold text-xl mb-2 text-teal-400">Electricity Bills</h4>
-                    <p class="text-sm text-slate-400">Quick payments for all electricity discos (Prepaid & Postpaid).</p>
-                </div>
-                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-teal-400 transition">
-                    <div class="text-3xl mb-4">📺</div>
-                    <h4 class="font-bold text-xl mb-2 text-teal-400">Cable TV</h4>
-                    <p class="text-sm text-slate-400">Automated renewal for DSTV, GOTV, and Startimes subscriptions.</p>
-                </div>
-            </div>
+    <section class="steps-band" id="steps">
+      <div class="wrap">
+        <div class="steps-kicker">How to get Started</div>
+        <h2>Getting started is simple. Follow these steps to begin using the platform.</h2>
+        <div class="step-item active">
+          <div class="step-num">Step 1</div>
+          <div class="step-title">Create an account</div>
+          <p class="step-desc">Open 247midata.ng, enter your name, email, and phone number, and create your free account.</p>
         </div>
+        <div class="step-item">
+          <div class="step-num">Step 2</div>
+          <div class="step-title">Verify Your Information</div>
+          <p class="step-desc">Confirm your profile details so your account and wallet stay safe.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">Step 3</div>
+          <div class="step-title">Fund Your Wallet</div>
+          <p class="step-desc">Transfer money to your dedicated account number and see your balance right away.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">Step 4</div>
+          <div class="step-title">Purchase any Service</div>
+          <p class="step-desc">Buy data, airtime, NEPA/PHCN light tokens, TV renewals, or exam scratch cards anytime.</p>
+        </div>
+      </div>
     </section>
 
-    <footer class="py-20 bg-white px-6 border-t border-slate-200">
-        <div class="max-w-4xl mx-auto text-center">
-            <img src="1769942017100.png" alt="Logo" class="h-16 mx-auto mb-6">
-            <h3 class="text-xl font-black text-slate-800 mb-2 uppercase tracking-tighter">247 Mi-Digital Services Limited</h3>
-            <p class="text-slate-500 mb-8 font-mono text-sm tracking-widest uppercase">RC NO: 9249848</p>
-            
-            <div class="flex flex-col md:flex-row justify-center gap-8 mb-12">
-                <a href="mailto:247midigitalservices@gmail.com" class="text-slate-700 font-bold hover:text-teal-600 transition">247midigitalservices@gmail.com</a>
-                <a href="https://wa.me/2347041750432" class="text-slate-700 font-bold hover:text-teal-600 transition">WA: +234 704 175 0432</a>
-            </div>
-            
-            <div class="pt-8 border-t border-slate-100">
-                <p class="text-[11px] text-slate-400 uppercase tracking-[0.2em] font-black">Developed with AI Expertise & Excellence &copy; 2026</p>
-            </div>
-        </div>
-    </footer>
+    <section class="services-section" id="services">
+      <h2 class="services-heading">Services</h2>
+      <div class="service-stack">
+        <article class="service-card">
+          <h3>Cheap Data Bundles</h3>
+          <div class="service-art">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <circle cx="84" cy="60" r="34" fill="#99f6e4" />
+              <rect x="24" y="42" width="76" height="22" rx="6" fill="#2563eb" />
+              <rect x="24" y="70" width="76" height="22" rx="6" fill="#1d4ed8" />
+              <rect x="24" y="98" width="76" height="22" rx="6" fill="#1e40af" />
+            </svg>
+          </div>
+          <p>Buy affordable data for MTN, Airtel, Glo, and 9mobile. For Airtel, Corporate or Gifting delivers straight to the line with no code needed.</p>
+          <div class="tags">
+            <span class="tag">AFFORDABLE</span>
+            <span class="tag">LIVE TRACKING</span>
+            <span class="tag">QUICK DELIVERY</span>
+          </div>
+        </article>
 
+        <article class="service-card">
+          <h3>Phone Credit (Airtime)</h3>
+          <div class="service-art">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <circle cx="70" cy="70" r="48" fill="#fef3c7" />
+              <rect x="46" y="28" width="48" height="84" rx="12" fill="#0a1628" />
+              <rect x="52" y="38" width="36" height="60" rx="6" fill="#f5b700" />
+            </svg>
+          </div>
+          <p>Top up your own line or sell credit to neighbors and shop customers with clear records.</p>
+          <div class="tags">
+            <span class="tag">24/7 SUPPORT</span>
+            <span class="tag">DISCOUNT</span>
+            <span class="tag">QUICK DELIVERY</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <h3>TV Subscription Renewal</h3>
+          <div class="service-art">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <rect x="22" y="30" width="96" height="66" rx="10" fill="#2563eb" />
+              <rect x="30" y="38" width="80" height="50" rx="6" fill="#f5b700" />
+              <polygon points="62,52 84,63 62,74" fill="#0b1f44" />
+            </svg>
+          </div>
+          <p>Renew DStv, GOtv, and Startimes from your phone without trekking to an office.</p>
+          <div class="tags">
+            <span class="tag">24/7 SUPPORT</span>
+            <span class="tag">DISCOUNT</span>
+            <span class="tag">QUICK DELIVERY</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <h3>Light / Electricity Token</h3>
+          <div class="service-art">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <circle cx="70" cy="58" r="30" fill="#f5b700" />
+              <rect x="58" y="86" width="24" height="18" rx="4" fill="#0a1628" />
+            </svg>
+          </div>
+          <p>Pay prepaid meter tokens or postpaid light bills and keep every receipt in one place.</p>
+          <div class="tags">
+            <span class="tag">24/7 SUPPORT</span>
+            <span class="tag">DISCOUNT</span>
+            <span class="tag">QUICK DELIVERY</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <h3>Turn Extra Airtime to Cash</h3>
+          <div class="service-art">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <rect x="34" y="26" width="44" height="28" rx="5" fill="#60a5fa" />
+              <rect x="24" y="54" width="92" height="58" rx="14" fill="#dbeafe" />
+              <rect x="86" y="70" width="34" height="26" rx="8" fill="#1d4ed8" />
+            </svg>
+          </div>
+          <p>Change excess airtime into wallet or bank money at transparent rates.</p>
+          <div class="tags">
+            <span class="tag">24/7 SUPPORT</span>
+            <span class="tag">DISCOUNT</span>
+            <span class="tag">QUICK DELIVERY</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <h3>WAEC, NECO &amp; NABTEB Pins</h3>
+          <div class="service-art">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <rect x="36" y="28" width="64" height="84" rx="10" transform="rotate(-8 68 70)" fill="#f5b700" />
+              <circle cx="102" cy="38" r="18" fill="#1d4ed8" />
+              <text x="95" y="44" fill="#fff" font-size="18" font-weight="900">&#128077;</text>
+            </svg>
+          </div>
+          <p>Get exam result checker tokens for students and schools whenever available, saved in your history.</p>
+          <div class="tags">
+            <span class="tag">24/7 SUPPORT</span>
+            <span class="tag">DISCOUNT</span>
+            <span class="tag">QUICK DELIVERY</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <h3>AI Expertise &amp; Graphic Design</h3>
+          <div class="service-art">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <rect x="24" y="26" width="92" height="88" rx="18" fill="#dbeafe" />
+              <circle cx="56" cy="64" r="16" fill="#1d4ed8" />
+              <polygon points="82,46 104,76 74,88" fill="#f5b700" />
+            </svg>
+          </div>
+          <p>Modern logos, promo flyers, business cards, AI-assisted content, and smart web workflows for local businesses.</p>
+          <div class="tags">
+            <span class="tag">AI-POWERED</span>
+            <span class="tag">CLEAN DESIGN</span>
+            <span class="tag">FAST TURNAROUND</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="benefits-band" id="benefits">
+      <div class="wrap">
+        <div class="benefits-kicker">Benefits</div>
+        <h2>Why Choose 247 Mi-Digital</h2>
+        <div class="benefit-list">
+          <div>
+            <div class="benefit-diamond"><span>&#129302;</span></div>
+            <div class="benefit-row">
+              <h3>AI-Assisted Reliability</h3>
+              <p>Smart workflows and structured dashboards keep orders, receipts, and wallet balances easy to read.</p>
+            </div>
+          </div>
+          <div>
+            <div class="benefit-diamond"><span>&#127912;</span></div>
+            <div class="benefit-row">
+              <h3>Graphic Design That Stands Out</h3>
+              <p>Clean, high-contrast logos, flyers, and brand visuals made to attract customers without clutter.</p>
+            </div>
+          </div>
+          <div>
+            <div class="benefit-diamond"><span>&#128222;</span></div>
+            <div class="benefit-row">
+              <h3>24/7 Support &amp; Referrals</h3>
+              <p>Built-in referral tracking plus responsive help whenever you need assistance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="wrap">
+        <div class="faq-pill">FAQ</div>
+        <h2>Got any Questions?</h2>
+        <div class="faq-illustration">
+          <svg viewBox="0 0 260 110" width="240" height="102" aria-hidden="true">
+            <rect x="95" y="16" width="128" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" />
+            <circle cx="62" cy="48" r="20" fill="#0b1f44" />
+            <rect x="34" y="68" width="56" height="32" rx="14" fill="#f5b700" />
+          </svg>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-item open">
+            <button class="faq-q" type="button">
+              <span>How do I fund my account?</span>
+              <span class="faq-toggle">&minus;</span>
+            </button>
+            <div class="faq-a">
+              Send money to your dedicated account number inside 247midata.ng or use supported funding options.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>How do Airtel Corporate &amp; Gifting plans deliver?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              For Airtel, Corporate or Gifting data goes straight to the number without needing a redemption code.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Can I order graphic design or AI help too?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              Yes — reach out on Instagram or email for flyers, logos, social visuals, and AI-assisted digital setups.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>What if a transaction fails?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-a">
+              Check your transaction history and message VTU support with your reference ID so it can be checked.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-head">
+          <img
+            class="footer-logo"
+            src="./assets/logo.png"
+            alt="247 Mi-Digital Services Limited logo"
+            onerror="this.style.display='none'"
+          />
+          <div class="footer-brand">247 Mi-Digital Services Limited</div>
+        </div>
+        <p class="footer-copy">
+          RC 9249848 — everyday VTU on 247midata.ng, AI-assisted digital solutions, and graphic design.
+        </p>
+        <div class="socials">
+          <a
+            class="social-btn"
+            href="https://www.instagram.com/247midata.ng?hvrq=MW5vMXZhYzA5NXJ2cw=="
+            target="_blank"
+            rel="noopener noreferrer"
+          >Instagram</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Site Map</h3>
+        <div class="footer-links">
+          <a href="#top">Home</a>
+          <a href="#steps">How to get started</a>
+          <a href="#services">Services</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>User Authentication</h3>
+        <div class="footer-links">
+          <a href="https://247midata.ng" target="_blank" rel="noopener noreferrer">Create an account</a>
+          <a href="https://247midata.ng" target="_blank" rel="noopener noreferrer">User Login</a>
+          <a href="#steps">How to get Started</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Address</h3>
+        <div class="footer-links">
+          <span>No 40 Maiduguri Road, Kiyawa, Jigawa State</span>
+        </div>
+      </div>
+
+      <div>
+        <h3>Call &amp; Email Us</h3>
+        <div class="footer-links">
+          <a href="mailto:247midigitalservices@gmail.com">247midigitalservices@gmail.com</a>
+          <span>+234 704 175 0432</span>
+          <a href="mailto:247midata.ng@gmail.com">247midata.ng@gmail.com</a>
+          <span>081 4546 3904</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 247 Mi-Digital Services Limited (RC 9249848) — All rights reserved.
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Scroll to top">&#8963;</button>
+
+  <script>
+    const drawer = document.getElementById('drawer');
+    document.getElementById('openMenu').addEventListener('click', () => {
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    });
+    const closeDrawer = () => {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    };
+    document.getElementById('closeMenu').addEventListener('click', closeDrawer);
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+    drawer.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', closeDrawer));
+
+    document.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        btn.querySelector('.faq-toggle').textContent = isOpen ? '\u2212' : '+';
+      });
+    });
+
+    document.getElementById('toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
 </body>
 </html>
